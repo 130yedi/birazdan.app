@@ -6,6 +6,8 @@
     <title>Sıradaki seferler · Birazdan</title>
     <meta name="description" content="Bir durağın, istasyonun ya da iskelenin sıradaki seferleri, canlı." />
     <meta property="og:title" content="Sıradaki seferler · Birazdan" />
+    <meta property="og:image" content="https://birazdan.app/img/paylasim.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:description" content="Bu duraktan sıradaki seferler kaç dakika sonra? Canlı süreler, uygulama olmadan da." />
     <!-- One page for every stop (?id=): not one for search engines to list. -->
     <meta name="robots" content="noindex" />
@@ -38,11 +40,12 @@
         <p class="board-side" data-side></p>
         <p class="board-status" data-status aria-live="polite">Süreler yükleniyor…</p>
         <ol class="board-rows" data-rows></ol>
-        <p class="board-note">Süreler 20 saniyede bir yenilenir: otobüste İETT'nin anlık verisinden, raylı sistem ve vapurda tarifeden.</p>
+        <p class="board-note">Süreler 20 saniyede bir yenilenir.</p>
       </section>
 
       <p class="pills">
         <a class="pill pill-primary" href="https://apps.apple.com/tr/app/birazdan/id6818536979">App Store'dan indir</a>
+        <a class="pill pill-primary" href="https://play.google.com/store/apps/details?id=com.birazdan">Google Play'den indir</a>
         <a class="pill" data-open-app hidden>Uygulamada aç</a>
       </p>
       <p class="updated">Birazdan'da bu durağı sabitleyip ana sayfada görebilir, sıradaki sefer yaklaşınca haber alabilirsin.</p>
@@ -54,9 +57,10 @@
         <a href="../destek/">Destek</a>
         <a href="../kaynaklar/">Kaynaklar ve lisanslar</a>
       </nav>
-      <p>Birazdan resmi bir uygulama değildir. İETT, Metro İstanbul, Şehir Hatları, TCDD, İBB veya belediyelerle bir bağlantısı yoktur.</p>
+      <p>Birazdan resmi bir uygulama değildir. İETT, Metro İstanbul, Şehir Hatları, EGO, TCDD, İBB veya belediyelerle bir bağlantısı yoktur.</p>
     </footer>
     <script src="../lines.js" defer></script>
+    <script src="../times.js" defer></script>
     <script src="durak.js" defer></script>
   </body>
 </html>

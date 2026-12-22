@@ -32,6 +32,7 @@
   --on-brand: #ffffff;
   --border: #d5d9df;
   --live: #f5a524;
+  --stale: #e0931a;
   --scheduled: #8a93a1;
   color-scheme: light dark;
 }
@@ -50,7 +51,9 @@
   }
 }
 
-* {
+*,
+::before,
+::after {
   box-sizing: border-box;
 }
 
@@ -134,10 +137,6 @@ li + li {
   color: var(--brand);
 }
 
-.hero .mark {
-  margin-bottom: 28px;
-}
-
 .lead {
   font-size: 21px;
   margin-top: 16px;
@@ -166,30 +165,6 @@ a.pill {
   background: var(--brand);
   color: var(--on-brand);
   text-decoration: none;
-}
-
-.features {
-  list-style: none;
-  padding: 0;
-  margin-top: 40px;
-  display: grid;
-  gap: 12px;
-}
-
-.features li {
-  margin: 0;
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: var(--surface);
-}
-
-.features strong {
-  display: block;
-  font-size: 19px;
-}
-
-.features span {
-  color: var(--text-2);
 }
 
 /* A text page (privacy, KVKK, support, sources). */
@@ -241,44 +216,13 @@ footer nav a {
 /* ---- Home page ---------------------------------------------------------------------------- */
 
 .home main {
-  max-width: 1040px;
+  max-width: 1080px;
+  padding-top: 0;
 }
 
 :focus-visible {
   outline: 3px solid var(--brand);
   outline-offset: 3px;
-}
-
-.home h1 {
-  font-size: clamp(34px, 6vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  max-width: 13ch;
-}
-
-.home .hero {
-  display: grid;
-  gap: 40px;
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .home .hero {
-    grid-template-columns: 1fr 420px;
-    gap: 64px;
-    min-height: 560px;
-  }
-}
-
-.home .lead {
-  color: var(--text-2);
-  max-width: 34ch;
-}
-
-.pills .pill {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
 }
 
 /* The stop board: the app's stop screen, with real times. */
@@ -298,39 +242,6 @@ footer nav a {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.board-now {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-2);
-}
-
-.board-stops {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: var(--divider);
-}
-
-.board-stops button {
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--divider);
-  color: var(--text-2);
-  cursor: pointer;
-}
-
-.board-stops button[aria-selected="true"] {
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 1px 4px rgb(29 36 48 / 0.12);
 }
 
 .board-name {
@@ -358,7 +269,7 @@ footer nav a {
   list-style: none;
   padding: 0;
   margin: 12px 0 0;
-  min-height: 300px;
+  min-height: 304px;
 }
 
 .board-rows li {
@@ -426,13 +337,14 @@ footer nav a {
   color: var(--text-2);
 }
 
+.board-now,
 .board-note {
-  margin-top: 10px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-2);
 }
 
-/* Live and timetable marks, as in the app: a filled amber dot that breathes, a hollow gray ring. */
+/* A time's marks, as in the app: live, a filled amber dot that breathes; an old position, a hollow amber
+   ring; the timetable, a hollow gray one. */
 .dot {
   display: inline-block;
   flex: none;
@@ -445,6 +357,10 @@ footer nav a {
   background: var(--live);
   box-shadow: 0 0 0 0 rgb(245 165 36 / 0.45);
   animation: breathe 2s ease-out infinite;
+}
+
+.dot-stale {
+  border: 2px solid var(--stale);
 }
 
 .dot-scheduled {
@@ -469,144 +385,828 @@ footer nav a {
   }
 }
 
-/* A trip from door to stop, drawn as the app draws a line: stops on a capsule rail. */
-.home section.trip,
-.home section.states,
-.home section.private {
-  margin-top: 96px;
+/* The top and the end of the page: night, whatever the theme, as the app's store pages. */
+.night {
+  --brand: #dde2e8;
+  --on-brand: #12161d;
+  --text-2: #a3acb9;
+  color: #ffffff;
+  text-align: center;
+  background: radial-gradient(ellipse 62% 80% at 50% 56%, #29323f 0%, #1a212c 50%, #10141b 100%);
 }
 
-.home section > h2 {
-  font-size: clamp(26px, 3.6vw, 34px);
-  letter-spacing: -0.01em;
-  margin: 0;
+.night .pills {
+  justify-content: center;
 }
 
-.trip-line {
-  list-style: none;
-  padding: 0;
-  margin: 40px 0 0;
+.pills .pill {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pills[data-stores] .pill {
+  min-width: 212px;
+  justify-content: center;
+}
+
+.pill-primary {
+  transition: transform 0.15s ease-out;
+}
+
+.pill-primary:active {
+  transform: scale(0.97);
+}
+
+.hero {
+  overflow: hidden;
+  padding: 0 20px 72px;
+}
+
+.bar {
+  max-width: 1080px;
+  margin: 0 auto;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.brand .mark {
+  width: 16px;
+  height: 38px;
+}
+
+.brand {
+  font-size: 21px;
+}
+
+.home h1 {
+  margin: clamp(20px, 5vh, 56px) auto 0;
+  font-size: clamp(36px, 5.6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .home h1 {
+    max-width: none;
+  }
+}
+
+.home .lead {
+  margin: 36px auto 0;
+  max-width: 40ch;
+  font-size: 19px;
+  color: #c3cad4;
+  text-wrap: balance;
+}
+
+/* The countdown. The drum's numbers are placed by home.js; the rail and the lamp stay. */
+.count {
+  --size: clamp(136px, 17vw, 232px);
   position: relative;
+  max-width: 1500px;
+  margin: clamp(16px, 3vh, 36px) -20px 0;
+  margin-inline: calc(50% - 50vw);
+  max-width: none;
 }
 
-.trip-line::before {
+.drum {
+  position: relative;
+  height: calc(var(--size) * 0.98);
+  font: 700 var(--size) / 1 "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  letter-spacing: -0.04em;
+  perspective: calc(var(--size) * 5);
+}
+
+.drum-n {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: color-mix(in srgb, #ffffff calc(var(--front, 0) * 100%), #53617a);
+  will-change: transform;
+}
+
+.drum::after {
+  content: "dk";
+  position: absolute;
+  left: calc(50% + var(--digits, 1) * 0.29em + 0.05em);
+  top: 50%;
+  margin-top: -0.05em;
+  font: 700 0.33em / 1 "Atkinson Hyperlegible Next", sans-serif;
+  letter-spacing: -0.01em;
+  color: #dde2e8;
+  margin-left: calc(var(--digits, 1) * 0.58em + 0.1em);
+}
+
+.drum.is-empty::after,
+.count[data-status="wait"] .drum::after {
+  content: none;
+}
+
+.drum.is-empty .drum-n {
+  visibility: hidden;
+}
+
+.count-rail {
+  position: relative;
+  height: 8px;
+  margin-top: calc(var(--size) * 0.15);
+  background:
+    linear-gradient(90deg, #232b38 0%, #465368 32%, #cfd6df 50%, #465368 68%, #232b38 100%);
+}
+
+/* The stops on the line, every so often on both sides of the lamp. */
+.count-rail::before {
   content: "";
   position: absolute;
-  left: 9px;
-  top: 10px;
-  bottom: 10px;
-  width: 6px;
+  inset: -8px 0;
+  --gap: calc(var(--size) * 0.72);
+  background: radial-gradient(circle, #161b24 5px, #6f7c90 5.6px, #6f7c90 9.4px, transparent 10px) 50% 50% / var(--gap) 24px repeat-x;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+}
+
+.count-lamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 0.21);
+  height: calc(var(--size) * 0.21);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a212c;
+  border: 5px solid var(--scheduled);
+}
+
+.count[data-status="stale"] .count-lamp {
+  border-color: var(--stale);
+}
+
+.count[data-status="live"] .count-lamp {
+  border: 0;
+  background: var(--live);
+  box-shadow: 0 0 calc(var(--size) * 0.4) calc(var(--size) * 0.06) rgb(245 165 36 / 0.3);
+}
+
+.count[data-status="live"] .count-lamp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--live);
+  opacity: 0;
+  animation: ripple 2s ease-out infinite;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  80%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+.count-line {
+  margin-top: calc(var(--size) * 0.2);
+  min-height: 32px;
+}
+
+.count-of {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+}
+
+.count-of .line {
+  min-width: 0;
+}
+
+.count-of .line-code {
+  font-size: 21px;
+}
+
+.count-stop {
+  margin-top: 2px;
+  color: var(--text-2);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- The sections ---- */
+.home main > section {
+  padding-top: clamp(72px, 11vw, 136px);
+}
+
+.home h2 {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.now > .secondary {
+  font-size: 19px;
+}
+
+/* The stops on the left (above, on a phone), what is coming to the one chosen on the right. */
+.now-board {
+  margin-top: 40px;
+  border-radius: 28px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.stops {
+  display: flex;
+  gap: 6px;
+  padding: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--divider);
+}
+
+.stops-city {
+  flex: none;
+  align-self: center;
+  padding: 0 6px 0 10px;
+  font-size: 15px;
+  color: var(--text-2);
+}
+
+.stops button {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  justify-content: start;
+  min-height: 60px;
+  padding: 8px 18px 8px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text);
+  font: 400 15px/1.3 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stops button[aria-pressed="true"] {
+  background: var(--bg);
+}
+
+.stops .line {
+  grid-row: span 2;
+  min-width: 0;
+}
+
+.stops .line-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.stop-name {
+  font-size: 17px;
+  font-weight: 700;
+  align-self: end;
+}
+
+.stop-kind {
+  color: var(--text-2);
+  align-self: start;
+}
+
+.coming {
+  padding: 26px 22px 14px;
+  min-width: 0;
+}
+
+.coming h3 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -0.015em;
+}
+
+.coming-side {
+  color: var(--text-2);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* The line to the stop: the stop a capsule at its near end, as the app's mark; the minutes under it. */
+.track {
+  position: relative;
+  height: 128px;
+  margin: 10px 14px 6px 34px;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -14px;
+  top: 74px;
+  height: 6px;
   border-radius: 3px;
-  background: var(--brand);
+  background: var(--border);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 47px;
+  width: 26px;
+  height: 60px;
+  border-radius: 13px;
+  border: 5px solid var(--brand);
+}
+
+.track-tick {
+  position: absolute;
+  left: var(--x);
+  top: 98px;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.track-tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -21px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.track-mark {
+  position: absolute;
+  left: var(--x);
+  top: 77px;
+  width: 0;
+  height: 0;
+  transition: left 1.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.track-mark .dot {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+  border-width: 5px;
+  outline: 4px solid var(--surface);
+}
+
+.track-mark .dot:not(.dot-live) {
+  background: var(--surface);
+}
+
+.track-code {
+  position: absolute;
+  bottom: 18px;
+  transform: translateX(-50%);
+  font: 700 15px/1 "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.is-high .track-code {
+  bottom: 40px;
+}
+
+.is-high .track-code:not(:empty)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 19px;
+  height: 16px;
+  border-left: 1.5px solid var(--border);
+}
+
+.is-over .track-code::after {
+  content: none !important;
+}
+
+.marks {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  color: var(--text-2);
+}
+
+.marks li {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.marks strong {
+  color: var(--text);
+}
+
+@media (min-width: 900px) {
+  .now-board {
+    display: grid;
+    grid-template-columns: 312px 1fr;
+  }
+
+  .stops {
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 16px;
+    border-bottom: 0;
+    border-right: 1px solid var(--divider);
+  }
+
+  .stops-city {
+    align-self: start;
+    padding: 6px 12px;
+  }
+
+  .stops-city:not(:first-child) {
+    margin-top: 14px;
+  }
+
+  .coming {
+    padding: 32px 36px 18px;
+  }
+
+  .coming-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+  }
+}
+
+/* A phone, as in the store pictures: a metal rim, a black border, the screen, the island. */
+.phone {
+  position: relative;
+  aspect-ratio: 1080 / 2289;
+  padding: 2.4%;
+  border-radius: 15.4% / 7.27%;
+  background: #05070a;
+  box-shadow: inset 0 0 0 1px #0b0e13, inset 0 0 0 3px #6a7380, inset 0 0 0 4px #15191f;
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2.35%;
+  width: 27%;
+  height: 3.55%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13.6% / 6.26%;
+}
+
+/* A trip from door to stop, drawn as the app draws a line: stops on a rail, the one being read lit as the
+   app lights the open tab. On a phone the line runs sideways, under the finger. */
+.trip-line {
+  list-style: none;
+  margin: 36px -20px 0;
+  padding: 0 20px 12px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(74vw, 300px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 20px;
+  scrollbar-width: none;
 }
 
 .trip-line li {
   position: relative;
   margin: 0;
-  padding: 0 0 56px 48px;
+  padding: 44px 24px 0 0;
   display: grid;
-  gap: 20px;
-  align-items: start;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  gap: 24px;
+  scroll-snap-align: start;
 }
 
-.trip-line li:last-child {
-  padding-bottom: 0;
-}
-
-/* Each step a stop on the rail, beside its words; the last, where the trip ends, filled. */
-.trip-text {
-  position: relative;
-}
-
-.trip-text::before {
+.trip-line li::before {
   content: "";
   position: absolute;
-  left: -48px;
-  top: 2px;
-  width: 24px;
-  height: 24px;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 6px;
+  background: var(--brand);
+}
+
+.trip-line li:last-child::before {
+  right: auto;
+  width: 12px;
+}
+
+.trip-line li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 5px solid var(--brand);
   background: var(--bg);
 }
 
-.trip-line li:last-child .trip-text::before {
-  background: var(--brand);
-}
-
 .trip-text h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
 }
 
 .trip-text p {
   color: var(--text-2);
-  max-width: 38ch;
 }
 
-.trip-line img {
-  width: 100%;
-  max-width: 230px;
-  height: auto;
-  border-radius: 36px;
-  border: 8px solid var(--text);
-  background: var(--text);
+.trip-stage {
+  display: none;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 900px) {
+  .trip-wrap {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 80px;
+    margin-top: 8px;
+  }
+
+  .trip-line {
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
   .trip-line li {
-    grid-template-columns: 1fr 230px;
-    gap: 48px;
+    display: grid;
+    grid-template-rows: none;
+    grid-template-columns: 1fr 300px;
     align-items: center;
-    padding-bottom: 40px;
+    padding: 0 0 0 64px;
+    min-height: 58vh;
+  }
+
+  .trip-line li::before {
+    left: 12px;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    height: auto;
+  }
+
+  .trip-line li:first-child::before {
+    top: 50%;
+  }
+
+  .trip-line li:last-child::before {
+    width: 6px;
+    bottom: 50%;
+  }
+
+  .trip-line li::after {
+    top: 50%;
+    margin-top: -15px;
+    transition: background 0.25s, box-shadow 0.25s;
+  }
+
+  .trip-text h3 {
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .trip-text p {
+    font-size: 19px;
+    max-width: 36ch;
+  }
+
+  .is-staged .trip-line li {
+    display: flex;
+  }
+
+  .is-staged .trip-line .phone {
+    display: none;
+  }
+
+  .is-staged .trip-text {
+    opacity: 0.4;
+    transition: opacity 0.25s;
+  }
+
+  .is-staged .is-on .trip-text {
+    opacity: 1;
+  }
+
+  .is-staged .trip-line .is-on::after {
+    background: var(--live);
+    box-shadow: 0 0 0 6px var(--bg);
+  }
+
+  .is-staged .trip-stage {
+    display: block;
+  }
+
+  .trip-stage .phone {
+    box-shadow: inset 0 0 0 1px #0b0e13, inset 0 0 0 3px #6a7380, inset 0 0 0 4px #15191f, 0 24px 60px rgb(20 27 38 / 0.22);
+    position: sticky;
+    top: calc(50vh - 340px);
+    width: 320px;
+  }
+
+  .trip-stage .phone img {
+    position: absolute;
+    left: 2.4%;
+    top: 1.13%;
+    width: 95.2%;
+    height: 97.74%;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .trip-stage .phone img.is-on {
+    opacity: 1;
   }
 }
 
-.state-list {
+/* The two cities: a scene of each (drawn by the app repo's store/art/cities.py). */
+.city-pair {
+  margin-top: 44px;
+  display: grid;
+  gap: 56px;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+.city h3 {
+  margin: 26px 0 0;
+  font-size: 30px;
+  letter-spacing: -0.015em;
+}
+
+.modes {
   list-style: none;
   padding: 0;
-  margin: 28px 0 0;
+  margin: 18px 0 0;
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.modes li {
+  margin: 0;
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
 
+.modes .line {
+  min-width: 0;
+}
+
 @media (min-width: 760px) {
-  .state-list {
+  .city-pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .modes {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 14px 32px;
+  }
+}
+
+.extras {
+  list-style: none;
+  padding: 0;
+  margin: 72px 0 0;
+  display: grid;
+  gap: 24px 48px;
+}
+
+.extras li {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.extras strong {
+  display: block;
+  color: var(--text);
+  font-size: 19px;
+}
+
+@media (min-width: 640px) {
+  .extras {
     grid-template-columns: 1fr 1fr;
   }
 }
 
-.state-list li {
-  margin: 0;
-  padding: 20px;
-  border-radius: 22px;
-  background: var(--surface);
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
+@media (min-width: 980px) {
+  .extras {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 56px;
+  }
 }
 
-.state-list .dot {
-  width: 12px;
-  height: 12px;
-  position: relative;
-  top: 1px;
+.closing {
+  margin-top: clamp(80px, 12vw, 144px);
+  padding: clamp(64px, 9vw, 104px) 20px;
 }
 
-.state-list strong {
-  display: block;
-  font-size: 19px;
+.closing p {
+  color: #c3cad4;
 }
 
-.state-list span {
-  color: var(--text-2);
+.closing > p:not(.pills) {
+  max-width: 44ch;
+  margin-inline: auto;
 }
 
-.home .private p {
-  max-width: 56ch;
+.closing a:not(.pill) {
+  color: #ffffff;
 }
 
 .home footer {
-  max-width: 1040px;
-  margin-top: 96px;
+  max-width: 1080px;
+  border: 0;
+  padding-top: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count[data-status="live"] .count-lamp::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  .trip-stage .phone img,
+  .trip-text {
+    transition: none !important;
+  }
+}
+
+/* The page that is not there: the lamp out. */
+.lost {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.lost .mark {
+  margin: 0 auto;
 }

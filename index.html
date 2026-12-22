@@ -3,130 +3,185 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Birazdan</title>
-    <meta name="description" content="Sıradaki sefer kaç dakika sonra? Otobüs, metrobüs, metro, tramvay, Marmaray ve vapur için canlı süreler ve yol tarifi. İstanbul'da." />
-    <meta property="og:title" content="Birazdan" />
-    <meta property="og:description" content="Sıradaki sefer kaç dakika sonra? Durakta beklerken birkaç saniyede öğren." />
+    <title>Birazdan: otobüs kaç dakikada gelecek?</title>
+    <meta name="description" content="Sıradaki sefer kaç dakika sonra? Otobüs, metrobüs, metro, tramvay, Marmaray ve vapur için canlı süreler ve yol tarifi. İstanbul ve Ankara'da." />
+    <link rel="canonical" href="https://birazdan.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://birazdan.app/" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Birazdan: otobüs kaç dakikada gelecek?" />
+    <meta property="og:description" content="Durakta beklerken birkaç saniyede öğren. İstanbul ve Ankara'da." />
+    <meta property="og:image" content="https://birazdan.app/img/paylasim.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="apple-itunes-app" content="app-id=6818536979" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1a212c" />
     <link rel="icon" href="favicon.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="preconnect" href="https://api.birazdan.app" crossorigin />
+    <link rel="preload" href="fonts/AtkinsonHyperlegibleNext-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/AtkinsonHyperlegibleMono-Bold.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="home">
-    <main>
-      <section class="hero">
-        <div class="hero-text">
-          <svg class="mark" viewBox="176 64 160 384" role="img" aria-label="Birazdan">
+    <header class="night hero">
+      <div class="bar">
+        <a class="brand" href="./" aria-label="Birazdan">
+          <svg class="mark" viewBox="176 64 160 384" aria-hidden="true">
             <rect x="188" y="76" width="136" height="360" rx="68" fill="none" stroke="currentColor" stroke-width="24" />
             <circle cx="256" cy="256" r="44" fill="#F5A524" />
           </svg>
-          <h1>Sıradaki sefer kaç dakika sonra?</h1>
-          <p class="lead">Otobüs, metrobüs, metro, tramvay, Marmaray ve vapur. Durakta, istasyonda ya da iskelede beklerken birkaç saniyede öğren.</p>
-          <p class="pills">
+          Birazdan
+        </a>
+        <a href="destek/">Destek</a>
+      </div>
+      <h1>Otobüs kaç dakikada gelecek?</h1>
+      <!-- The next bus at a real stop, live (home.js): the minutes on a drum, the bus a lamp on its line. -->
+      <div class="count" data-count data-status="wait">
+        <div class="drum" data-drum aria-hidden="true"></div>
+        <div class="count-rail" aria-hidden="true"><span class="count-lamp"></span></div>
+        <p class="count-line"><span class="count-of" data-line>&nbsp;</span><span class="visually-hidden" data-said></span></p>
+        <p class="count-stop">Üsküdar Marmaray durağında, şu an</p>
+      </div>
+      <p class="lead">Otobüs, metro, tren ve vapur tek uygulamada. İstanbul ve Ankara'da.</p>
+      <p class="pills" data-stores>
             <a class="pill pill-primary" href="https://apps.apple.com/tr/app/birazdan/id6818536979">App Store'dan indir</a>
             <a class="pill pill-primary" href="https://play.google.com/store/apps/details?id=com.birazdan">Google Play'den indir</a>
           </p>
+    </header>
+
+    <main>
+      <section class="now" aria-labelledby="now-title">
+        <h2 id="now-title">Duraklarda şu an</h2>
+        <p class="secondary">Gerçek duraklar, gerçek süreler: uygulamada gördüğünün aynısı.</p>
+
+        <!-- Real stops' arrivals, live from the app's own server (home.js). -->
+        <div class="now-board" data-board>
+          <div class="stops" role="group" aria-label="Durak seç">
+            <span class="stops-city">İstanbul</span>
+            <button type="button" data-stop="222002" data-mode="bus" data-name="Üsküdar Marmaray" data-side="Harem yönü" aria-pressed="true"><span class="stop-name">Üsküdar Marmaray</span><span class="stop-kind">Otobüs</span></button>
+            <button type="button" data-stop="rail-122" data-mode="metro" data-color="#67217A" data-name="Üsküdar" data-side="İstasyon" aria-pressed="false"><span class="stop-name">Üsküdar</span><span class="stop-kind">Metro ve Marmaray</span></button>
+            <button type="button" data-stop="ferry-kadikoy" data-mode="ferry" data-color="#1B65AB" data-name="Kadıköy" data-side="İskele" aria-pressed="false"><span class="stop-name">Kadıköy</span><span class="stop-kind">Vapur</span></button>
+            <span class="stops-city">Ankara</span>
+            <button type="button" data-stop="ankara-12206" data-mode="bus" data-name="Güvenpark" data-side="Çankaya yönü" aria-pressed="false"><span class="stop-name">Güvenpark</span><span class="stop-kind">Otobüs</span></button>
+            <button type="button" data-stop="ankara-12224" data-mode="bus" data-name="Kızılay" data-side="Mamak yönü" aria-pressed="false"><span class="stop-name">Kızılay</span><span class="stop-kind">Otobüs</span></button>
+          </div>
+
+          <div class="coming">
+            <div class="coming-head">
+              <h3><span data-board-name>Üsküdar Marmaray</span> <span class="coming-side" data-board-side>Harem yönü</span></h3>
+              <p class="board-status" data-status aria-live="polite">Süreler yükleniyor…</p>
+            </div>
+            <!-- What is on its way, on the line by its minutes; the stop is the capsule it comes to. -->
+            <div class="track" data-track aria-hidden="true"></div>
+            <ol class="board-rows" data-rows></ol>
+          </div>
         </div>
 
-        <!-- A real stop's arrivals, live from the app's own server (live.js). -->
-        <section class="board" aria-labelledby="board-title" data-board>
-          <div class="board-top">
-            <span class="board-now">Şu an</span>
-            <div class="board-stops" role="tablist" aria-label="Durak">
-              <button type="button" role="tab" data-stop="222002" data-name="Üsküdar Marmaray" data-side="Otobüs · Harem yönü" aria-selected="true">Otobüs</button>
-              <button type="button" role="tab" data-stop="rail-122" data-name="Üsküdar" data-side="M5 ve Marmaray istasyonu" aria-selected="false">Raylı</button>
-              <button type="button" role="tab" data-stop="ferry-kadikoy" data-name="Kadıköy" data-side="Vapur iskelesi" aria-selected="false">Vapur</button>
-            </div>
-          </div>
-          <h2 id="board-title" class="board-name" data-board-name>Üsküdar Marmaray</h2>
-          <p class="board-side" data-board-side>Otobüs · Harem yönü</p>
-          <p class="board-status" data-status aria-live="polite">Süreler yükleniyor…</p>
-          <ol class="board-rows" data-rows></ol>
-          <p class="board-note">Uygulamanın gösterdiği süreler: otobüste İETT'nin anlık verisinden, raylı sistem ve vapurda tarifeden. 20 saniyede bir yenilenir.</p>
-        </section>
+        <ul class="marks">
+          <li><span class="dot dot-live" aria-hidden="true"></span><span><strong>Canlı:</strong> otobüsün şu anki konumundan</span></li>
+          <li><span class="dot dot-stale" aria-hidden="true"></span><span><strong>Konum eski:</strong> süre değişebilir</span></li>
+          <li><span class="dot dot-scheduled" aria-hidden="true"></span><span><strong>Tarifeden:</strong> metro, tren ve vapur hep böyle</span></li>
+        </ul>
       </section>
 
-      <section class="trip" aria-labelledby="trip-title">
+      <section class="trip" aria-labelledby="trip-title" data-trip>
         <h2 id="trip-title">Kapıdan çıkmadan inene kadar</h2>
+        <div class="trip-wrap">
         <ol class="trip-line">
           <li>
             <div class="trip-text">
               <h3>Nereye gideceğini sor</h3>
               <p>Otobüs, metrobüs, metro, tramvay, Marmaray ve vapurla; otobüs süreleri trafiğe göre. Gideceğin yeri durak, cadde, semt ya da adres yazarak bul.</p>
             </div>
-            <img src="img/yol-tarifi.webp" width="600" height="1304" loading="lazy" alt="Yol tarifi ekranı: Üsküdar'dan işe Marmaray ve M2, vapur ya da otobüsle seçenekler ve varış saatleri." />
+            <div class="phone"><img src="img/yol-tarifi.webp" width="600" height="1304" loading="lazy" alt="Yol tarifi ekranı: Üsküdar'dan işe Marmaray ve M2, vapur ya da otobüsle seçenekler ve varış saatleri." /></div>
           </li>
           <li>
             <div class="trip-text">
               <h3>Durakta süreyi gör</h3>
               <p>Sıradaki otobüs ve sonra gelecekler, kaç dakika kaldığıyla. Her satırda sürenin canlı konumdan mı, tarifeden mi geldiği yazar.</p>
             </div>
-            <img src="img/durak.webp" width="600" height="1304" loading="lazy" alt="Durak ekranı: Beşiktaş Çarşı'ya gelen otobüsler ve dakikaları." />
+            <div class="phone"><img src="img/durak.webp" width="600" height="1304" loading="lazy" alt="Durak ekranı: Beşiktaş Çarşı'ya gelen otobüsler ve dakikaları; bir hattın altında yapılmayacak sefer notu." /></div>
           </li>
           <li>
             <div class="trip-text">
               <h3>Otobüs nerede?</h3>
               <p>Haritada bir hat seç; otobüsleri canlı konumlarıyla, yönleriyle ve durağına kaç durak kaldığıyla gör.</p>
             </div>
-            <img src="img/harita.webp" width="600" height="1304" loading="lazy" alt="Harita: 559C hattı seçili, sekiz otobüs yolda, sıradaki otobüs bir durak önce." />
+            <div class="phone"><img src="img/harita.webp" width="600" height="1304" loading="lazy" alt="Harita: 22 hattı seçili, on bir otobüs yolda, sıradaki otobüs altı durak önce." /></div>
           </li>
           <li>
             <div class="trip-text">
               <h3>Birazdan haber ver</h3>
               <p>Otobüsün gelmesine 3, 5, 10 ya da 15 dakika kala bildirim al. Otobüsün geleceği saat kilit ekranında görünür; durakta beklemen gerekmez.</p>
             </div>
-            <img src="img/hatirlatici.webp" width="600" height="1304" loading="lazy" alt="Birazdan haber ver paneli: kaç dakika kala haber verileceğinin seçimi ve bildirimin önizlemesi." />
+            <div class="phone"><img src="img/hatirlatici.webp" width="600" height="1304" loading="lazy" alt="Birazdan haber ver paneli: kaç dakika kala haber verileceğinin seçimi ve bildirimin önizlemesi." /></div>
           </li>
           <li>
             <div class="trip-text">
               <h3>Yolculuğu başlat</h3>
               <p>Hangi durakta ineceğin, kaç durak kaldığı ve varış saati hep ekranda. Konum yalnızca yolculuk sürerken kullanılır.</p>
             </div>
-            <img src="img/takip.webp" width="600" height="1304" loading="lazy" alt="Haritada takip ekranı: Üsküdar'dan Marmaray ve M2 ile yolculuk, sıradaki adım Üsküdar istasyonuna yürümek." />
+            <div class="phone"><img src="img/takip.webp" width="600" height="1304" loading="lazy" alt="Haritada takip ekranı: Üsküdar'dan Marmaray ve M2 ile yolculuk, sıradaki adım Üsküdar istasyonuna yürümek." /></div>
           </li>
           <li>
             <div class="trip-text">
               <h3>İneceğin durak geliyor</h3>
-              <p>Telefon cebindeyken de: sıradaki durak inmen gereken durak olunca haber verilir. Metroda ve Marmaray'da konum gelmese de tarifeye göre.</p>
+              <p>Telefon cebindeyken de: sıradaki durak inmen gereken durak olunca haber verilir. Metroda ve Marmaray'da da çalışır.</p>
             </div>
-            <img src="img/kilit.webp" width="600" height="1304" loading="lazy" alt="Kilit ekranı: canlı takipte Yenikapı istasyonunda in, inişe 1 dakika; İnmeye hazırlan bildirimi." />
+            <div class="phone"><img src="img/kilit.webp" width="600" height="1304" loading="lazy" alt="Kilit ekranı: canlı takipte Yenikapı istasyonunda in, inişe 2 dakika; İnmeye hazırlan bildirimi." /></div>
           </li>
         </ol>
+          <div class="trip-stage" data-stage aria-hidden="true"><div class="phone"></div></div>
+        </div>
       </section>
 
-      <section class="states" aria-labelledby="states-title">
-        <h2 id="states-title">Süre nereden geliyor?</h2>
-        <p class="secondary">Birazdan bir sürenin neye dayandığını gizlemez; dakikanın yanındaki işaret söyler.</p>
-        <ul class="state-list">
-          <li>
-            <span class="dot dot-live" aria-hidden="true"></span>
-            <div>
-              <strong>Canlı</strong>
-              <span>Süre, otobüsün canlı konumundan hesaplandı.</span>
-            </div>
-          </li>
-          <li>
-            <span class="dot dot-scheduled" aria-hidden="true"></span>
-            <div>
-              <strong>Tarifeden</strong>
-              <span>Canlı konum yok; süre sefer saatinden tahmin edildi. Metro, Marmaray ve vapur süreleri tarifeden gelir.</span>
-            </div>
-          </li>
+      <section class="cities" aria-labelledby="cities-title">
+        <h2 id="cities-title">İki şehir, aynı ekranlar</h2>
+        <div class="city-pair">
+          <div class="city">
+            <img class="scene" src="img/istanbul.svg" width="720" height="450" loading="lazy" alt="İstanbul: Boğaz'da vapur, Kız Kulesi, köprü, camiler ve Galata Kulesi." />
+            <h3>İstanbul</h3>
+            <ul class="modes">
+              <li data-mode="bus">Otobüs</li>
+              <li data-mode="metrobus">Metrobüs</li>
+              <li data-mode="metro" data-color="#009944">Metro</li>
+              <li data-mode="tram" data-color="#004F7D">Tramvay</li>
+              <li data-mode="train" data-color="#64656A">Marmaray</li>
+              <li data-mode="ferry" data-color="#1B65AB">Vapur</li>
+            </ul>
+          </div>
+          <div class="city">
+            <img class="scene" src="img/ankara.svg" width="720" height="450" loading="lazy" alt="Ankara: kale ve eski evler, Anıtkabir, Atakule ve önlerinden geçen metro." />
+            <h3>Ankara</h3>
+            <ul class="modes">
+              <li data-mode="bus">Otobüs</li>
+              <li data-mode="metro" data-color="#2277AE">Metro</li>
+              <li data-mode="metro" data-color="#0A6C1B">Ankaray</li>
+              <li data-mode="train" data-color="#3A4658">Başkentray</li>
+            </ul>
+          </div>
+        </div>
+        <ul class="extras">
+          <li><strong>Widget</strong> Sabitlediğin durağın süreleri ana ekranda, uygulamayı açmadan.</li>
+          <li><strong>Gezilecek yerler</strong> Müzeler, meydanlar, parklar; her birine tek dokunuşla yol tarifi.</li>
+          <li><strong>Ücretler</strong> Yola çıkmadan yolculuğun yaklaşık ücreti.</li>
+          <li><strong>Kolay mod</strong> Ana sayfada yalnızca durağın, büyük yazıyla.</li>
+          <li><strong>Altı dil</strong> Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Rusça.</li>
+          <li><strong>Koyu tema</strong> Gece durakta gözünü almaz.</li>
         </ul>
       </section>
-
-      <section class="private" aria-labelledby="private-title">
-        <h2 id="private-title">Hesap yok, reklam yok, izleme yok</h2>
-        <p>Kaydettiğin yerler ve favorilerin yalnızca telefonunda kalır. Konumun yakındaki durakları bulmak için yuvarlanarak gönderilir ve kaydedilmez. Ayrıntılar <a href="gizlilik/">gizlilik politikasında</a>.</p>
-        <p class="pills">
-          <a class="pill pill-primary" href="https://apps.apple.com/tr/app/birazdan/id6818536979">App Store'dan indir</a>
-          <span class="pill">Şimdilik İstanbul'da</span>
-        </p>
-      </section>
     </main>
+
+    <section class="night closing" aria-labelledby="private-title">
+      <h2 id="private-title">Hesap yok, reklam yok, izleme yok</h2>
+      <p>Kaydettiğin yerler ve favorilerin yalnızca telefonunda kalır. <a href="gizlilik/">Gizlilik politikası</a></p>
+      <p class="pills" data-stores>
+            <a class="pill pill-primary" href="https://apps.apple.com/tr/app/birazdan/id6818536979">App Store'dan indir</a>
+            <a class="pill pill-primary" href="https://play.google.com/store/apps/details?id=com.birazdan">Google Play'den indir</a>
+          </p>
+    </section>
 
     <footer>
       <nav>
@@ -135,11 +190,12 @@
         <a href="destek/">Destek</a>
         <a href="kaynaklar/">Kaynaklar ve lisanslar</a>
       </nav>
-      <p>Birazdan resmi bir uygulama değildir. İETT, Metro İstanbul, Şehir Hatları, TCDD, İBB veya belediyelerle bir bağlantısı yoktur.</p>
+      <p>Birazdan resmi bir uygulama değildir. İETT, Metro İstanbul, Şehir Hatları, EGO, TCDD, İBB veya belediyelerle bir bağlantısı yoktur.</p>
       <p>İletişim: <a href="mailto:destek@birazdan.app">destek@birazdan.app</a></p>
     </footer>
 
     <script src="lines.js" defer></script>
-    <script src="live.js" defer></script>
+    <script src="times.js" defer></script>
+    <script src="home.js" defer></script>
   </body>
 </html>
